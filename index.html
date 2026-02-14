@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>周界平移觀察工具 - 僅第一題</title>
+    <style>
+        body {
+            font-family: "Microsoft JhengHei", sans-serif;
+            background-color: #f5f7f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px;
+        }
+        .lab-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+            border: 1px solid #e1e8ed;
+            width: 550px;
+        }
+        h2 { color: #2c3e50; margin-top: 0; margin-bottom: 30px; }
+        svg { background: #fff; margin-bottom: 30px; }
+        .btn-move {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        .btn-move:hover { background-color: #45a049; transform: scale(1.05); }
+        .btn-reset {
+            background-color: #95a5a6;
+            color: white;
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        .label-num { font-size: 26px; font-weight: bold; fill: #34495e; }
+        .moving { transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body>
+
+    <div class="lab-card">
+        <h2>第一題：階梯形周界平移</h2>
+        <svg width="450" height="350" viewBox="0 0 450 350">
+            <line x1="100" y1="50" x2="400" y2="50" stroke="black" stroke-width="4" />
+            <line x1="400" y1="50" x2="400" y2="300" stroke="black" stroke-width="4" />
+
+            <g id="vGroup1" class="moving">
+                <line x1="100" y1="50" x2="100" y2="100" stroke="blue" stroke-width="6" />
+                <text x="70" y="85" class="label-num">4</text>
+            </g>
+            <g id="vGroup2" class="moving">
+                <line x1="180" y1="100" x2="180" y2="220" stroke="blue" stroke-width="6" />
+                <text x="145" y="170" class="label-num">10</text>
+            </g>
+            <g id="vGroup3" class="moving">
+                <line x1="280" y1="220" x2="280" y2="300" stroke="blue" stroke-width="6" />
+                <text x="245" y="270" class="label-num">6</text>
+            </g>
+
+            <line id="hLine1" x1="100" y1="100" x2="180" y2="100" stroke="red" stroke-width="6" class="moving" />
+            <line id="hLine2" x1="180" y1="220" x2="280" y2="220" stroke="red" stroke-width="6" class="moving" />
+            
+            <line x1="280" y1="300" x2="400" y2="300" stroke="black" stroke-width="4" />
+        </svg>
+
+        <div>
+            <button class="btn-move" onclick="startMove()">點擊觀察平移</button>
+            <button class="btn-reset" onclick="location.reload()">還原</button>
+        </div>
+    </div>
+
+    <script>
+        function startMove() {
+            // 垂直線組向左平移，與最左側對齊
+            // vGroup1 已經在最左邊 (x=100) 不動
+            // vGroup2 從 x=180 移動到 x=100 (左移 80)
+            document.getElementById('vGroup2').style.transform = "translateX(-80px)";
+            // vGroup3 從 x=280 移動到 x=100 (左移 180)
+            document.getElementById('vGroup3').style.transform = "translateX(-180px)";
+            
+            // 水平紅色線段向下平移，與底部 (y=300) 對齊
+            // hLine1 從 y=100 下移到 y=300 (位移 200)
+            document.getElementById('hLine1').style.transform = "translateY(200px)";
+            // hLine2 從 y=220 下移到 y=300 (位移 80)
+            document.getElementById('hLine2').style.transform = "translateY(80px)";
+        }
+    </script>
+</body>
+</html>
